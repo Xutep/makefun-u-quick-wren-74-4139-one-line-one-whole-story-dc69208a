@@ -34,6 +34,12 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(story)
+    # Read it back: a graded run must never pass with a stale or partial
+    # file on disk, so fail loudly if what was written is not the story.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    if written != story:
+        raise SystemExit("verification failed: /output/entry.txt mismatch")
     print(story)
 
 
